@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ray Storyboard Director"
+  short_description: "知识点驱动的静帧分镜、关键帧与按需视频提示词包"
+  default_prompt: "Use $ray-broll in its output-first fast mode with reusable style references and built-in imagegen. Request one scoped approval for the declared image count, create keyframes and only the selected creator-facing prompt adapter, and never create the finished video."

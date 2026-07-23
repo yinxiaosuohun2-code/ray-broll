@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "slug": "editorial-minimal",
+      "name_zh": "极简编辑拼贴",
+      "use": "观点、策略、产品思考与简洁科普",
+      "image": "assets/style-gallery/editorial-minimal.png",
+      "topology": "asymmetric-single-hero",
+      "palette": "warm-cream_charcoal_one-accent",
+      "material": "matte-cardstock_crisp-cut_restrained-halftone",
+      "depth": "flat-shallow",
+      "enabled": true
+    },
+    {
+      "slug": "encyclopedia-history",
+      "name_zh": "历史百科拼贴",
+      "use": "时间线、起源、历史背景与事实科普",
+      "image": "assets/style-gallery/encyclopedia-history.png",
+      "topology": "chronological-artifact-grid",
+      "palette": "parchment_ink_faded-indigo_oxide-red",
+      "material": "aged-book-paper_archival-diagram_worn-print",
+      "depth": "flat-layered",
+      "enabled": true
+    },
+    {
+      "slug": "archive-newsprint",
+      "name_zh": "档案剪报拼贴",
+      "use": "新闻分析、公共事件、调查与媒体史",
+      "image": "assets/style-gallery/archive-newsprint.png",
+      "topology": "clipping-cluster-to-anchor",
+      "palette": "paper-beige_soot-black_dark-red",
+      "material": "newsprint_torn-columns_tape-marks",
+      "depth": "shallow-overlap",
+      "enabled": true
+    },
+    {
+      "slug": "sticker-scrapbook",
+      "name_zh": "贴纸手账拼贴",
+      "use": "生活方式、消费故事、轻松列表与年轻化对比",
+      "image": "assets/style-gallery/sticker-scrapbook.png",
+      "topology": "grouped-sticker-islands",
+      "palette": "cream_three-to-four-cheerful-colors",
+      "material": "die-cut-sticker_washi_marker_notebook",
+      "depth": "shallow-stacked",
+      "enabled": true
+    },
+    {
+      "slug": "diagram-poster",
+      "name_zh": "图解海报",
+      "use": "系统、比较、流程与教育概念",
+      "image": "assets/style-gallery/diagram-poster.png",
+      "topology": "single-relation-strict-hierarchy",
+      "palette": "pale-gray_charcoal_two-signal-colors",
+      "material": "uncoated-paper_geometric-cutouts_rules",
+      "depth": "flat",
+      "enabled": true
+    },
+    {
+      "slug": "ink-collage",
+      "name_zh": "水墨纸拼贴",
+      "use": "文化、哲学、诗意、传统与反思主题",
+      "image": "assets/style-gallery/ink-collage.png",
+      "topology": "breathing-space-brush-cluster",
+      "palette": "rice-white_ink-black_muted-stone_vermilion",
+      "material": "rice-paper_ink-wash_woodblock_deckled-edge",
+      "depth": "flat-atmospheric",
+      "enabled": true
+    },
+    {
+      "slug": "bold-constructive",
+      "name_zh": "强构成主义拼贴",
+      "use": "强观点、公共议题、宣言式表达与活力列表",
+      "image": "assets/style-gallery/bold-constructive.png",
+      "topology": "forceful-diagonal-four-panel",
+      "palette": "black_cream_red_optional-blue-yellow",
+      "material": "screenprint_hard-paper-cut_coarse-halftone",
+      "depth": "flat-graphic",
+      "enabled": true
+    },
+    {
+      "slug": "anime-paper-stage",
+      "name_zh": "动漫纸片舞台",
+      "use": "角色主导科普、情绪隐喻与易懂教育故事",
+      "image": "assets/style-gallery/anime-paper-stage.png",
+      "topology": "far-mid-foreground-theatre",
+      "palette": "limited-story-palette_character-accents",
+      "material": "fibrous-paper-doll_soft-cut_contact-shadow",
+      "depth": "three-layer-2d-stage",
+      "enabled": true
+    },
+    {
+      "slug": "cyanotype-blueprint",
+      "name_zh": "蓝晒机械图",
+      "use": "技术原理、系统拆解、并行职责与机械路由",
+      "image": "assets/style-gallery/cyanotype-blueprint.png",
+      "topology": "offset-technical-cutaway",
+      "palette": "navy_cyan_white_steel-blue",
+      "material": "blueprint-paper_translucent-mechanical-layers",
+      "depth": "flat-to-shallow",
+      "enabled": true
+    },
+    {
+      "slug": "risograph-proof-lab",
+      "name_zh": "孔版印刷试验台",
+      "use": "方案比较、试验图确认与视觉属性锁定",
+      "image": "assets/style-gallery/risograph-proof-lab.png",
+      "topology": "sample-comparison-desk",
+      "palette": "cream_coral_purple-blue_orange-accent",
+      "material": "risograph-grain_registration-texture_handmade-paper",
+      "depth": "shallow-tabletop",
+      "enabled": true
+    },
+    {
+      "slug": "paper-engineering-diorama",
+      "name_zh": "纸艺工程微缩舞台",
+      "use": "空间关系、动作规划、交付流程与2.5D重点镜头",
+      "image": "assets/style-gallery/paper-engineering-diorama.png",
+      "topology": "side-three-quarter-staged-depth",
+      "palette": "kraft_mint_mustard_ivory",
+      "material": "corrugated-edge_visible-slot_paper-bridge",
+      "depth": "explicit-2.5d",
+      "enabled": true
+    }
+  ]
+}
