@@ -110,17 +110,17 @@ def test_sd2_and_doubao_share_one_director_backed_adapter():
     assert "同知识点" in conservative and "逐字相同" in conservative
 
 
-def test_sd2_doubao_requires_aicg_video_director_without_copying_its_library():
+def test_sd2_doubao_uses_optional_director_enhancement_without_copying_its_library():
     skill = SKILL.read_text(encoding="utf-8")
     adapters = ADAPTERS.read_text(encoding="utf-8")
     sd2 = section(adapters, "SD2/豆包共用 adapter")
 
-    assert "REQUIRED SUB-SKILL" in skill
     assert "`aicg-video-director`" in skill
-    assert "必须使用" in sd2 and "`aicg-video-director`" in sd2
+    assert "可选增强" in skill
+    assert "增强模式（可选）" in sd2
+    assert "仅当 `aicg-video-director` 可发现时" in sd2
     for reference in (
         "prompt-architecture.md",
-        "model-adapters/seedance-2.md",
         "prompt-output-contract.md",
         "continuity-checklist.md",
     ):
@@ -132,18 +132,19 @@ def test_sd2_composition_preserves_ray_broll_authority_and_portability():
     sd2 = section(ADAPTERS.read_text(encoding="utf-8"), "SD2/豆包共用 adapter")
     assert "approved still 的真实状态" in sd2
     assert "知识与分镜约束" in sd2
-    assert "模型表达规则" in sd2
+    assert "可选增强规则" in sd2
     assert "不得覆盖" in sd2
     assert "不强制" in sd2 and "`@Image`" in sd2
     assert "豆包不单独维护适配器" in sd2
 
 
-def test_missing_director_dependency_never_silently_falls_back():
+def test_missing_director_dependency_uses_visible_baseline_adapter():
     sd2 = section(ADAPTERS.read_text(encoding="utf-8"), "SD2/豆包共用 adapter")
-    assert "不可发现或无法读取" in sd2
-    assert "不得静默退回" in sd2
-    assert "未生成" in sd2
-    assert "Google/Veo" in sd2
+    assert "基础模式（独立可用）" in sd2
+    assert "aicg-video-director 不可发现" in sd2
+    assert "仍生成 `video-prompts/sd2-doubao.md`" in sd2
+    assert "enhancement: unavailable; baseline adapter used" in sd2
+    assert "因依赖缺失而未生成" not in sd2
 
 
 @pytest.mark.parametrize("heading", ["Google / Veo adapter", "SD2/豆包共用 adapter"])
