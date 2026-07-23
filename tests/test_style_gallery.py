@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "assets" / "style-gallery" / "index.json"
+README = ROOT / "README.md"
 
 EXPECTED_BASELINE = {
     "editorial-minimal",
@@ -59,3 +60,13 @@ def test_skill_recommends_two_or_three_images_and_has_no_template_cap():
     text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
     assert "2–3 张参考图" in text
     assert "模板数量不设上限" in text
+
+
+def test_readme_documents_five_step_workflow_and_every_gallery_image():
+    content = README.read_text(encoding="utf-8")
+
+    for stage in ("一句话主题", "选择模板", "一次图片授权", "关键帧", "提示词交接"):
+        assert stage in content
+    for item in records():
+        assert item["image"] in content
+        assert item["name_zh"] in content
