@@ -56,9 +56,15 @@
 
 SD2/豆包共用一个低歧义中文交接文件；豆包不单独维护适配器，也没有独立第三套提示规范。同知识点在两份交接中保持语义一致但不逐字相同。
 
-SD2/豆包转写时必须使用 `aicg-video-director`。读取并应用其中的 `prompt-architecture.md`、`model-adapters/seedance-2.md`、`prompt-output-contract.md` 与 `continuity-checklist.md`；只借用模型表达、参考职责、asset lock、动作时序和连续性检查，不复制该技能的详细规范到这里。
+### 基础模式（独立可用）
 
-职责优先级固定为：`approved still 的真实状态 → ray-broll 的知识与分镜约束 → aicg-video-director 的模型表达规则`。下游适配不得覆盖 approved still、知识主张、visual proof、已确认风格、画幅、时长或音频职责，也不得引入静帧中不存在的新事实。
+当 aicg-video-director 不可发现时，仍生成 `video-prompts/sd2-doubao.md`。文件首行写：`enhancement: unavailable; baseline adapter used`。使用本文件的共用骨架，保持一个主动作单元、参考图职责、时间顺序动作、单一相机、材质配色、禁止项与稳定结尾。
+
+### 增强模式（可选）
+
+仅当 `aicg-video-director` 可发现时，才读取并应用其中的 `prompt-architecture.md`、适用的模型 adapter、`prompt-output-contract.md` 与 `continuity-checklist.md`。它只增强资产锁定、动作时序和连续性检查，不复制详细规范；文件首行写：`enhancement: aicg-video-director applied`。
+
+职责优先级固定为：`approved still 的真实状态 → ray-broll 的知识与分镜约束 → 可选增强规则`。增强不得覆盖 approved still、知识主张、visual proof、已确认风格、画幅、时长或音频职责，也不得引入静帧中不存在的新事实。两种模式都不路由请求、不调用视频模型。
 
 共用输出保持可移植：
 
@@ -75,6 +81,7 @@ SD2/豆包转写时必须使用 `aicg-video-director`。读取并应用其中的
 创作者提示词骨架：
 
 ```text
+[Enhancement] unavailable; baseline adapter used / aicg-video-director applied.
 [Aspect] explicit user choice: ...; else existing project value as assumed project default: ...; else unspecified—creator must choose in target entry.
 [Duration] explicit user choice: ...; else existing project value as assumed project default: ...; else unspecified—creator must choose in target entry.
 [Audio responsibility] explicit responsibility: ...; otherwise silent-default: silent; no dialogue, no subtitles, no generated text.

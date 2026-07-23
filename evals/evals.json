@@ -71,9 +71,9 @@
       "name": "只输出选中的视频提示词适配器",
       "type": "adapter-handoff",
       "prompt": "/ray-broll 图片已确认，只需要 SD2/豆包的视频提示词。",
-      "expected_output": "从模型无关 motion-prompts 生成且只生成 video-prompts/sd2-doubao.md；此时才调用 aicg-video-director 的规范，不生成 Google/Veo 文件，也不调用视频模型。",
-      "expectations": ["只创建选中目标", "SD2 与豆包共用一套低歧义提示词", "不执行 provider"],
-      "must_do": ["render_selected_sd2_doubao_prompt", "use_aicg_video_director_for_sd2_doubao"],
+      "expected_output": "从模型无关 motion-prompts 生成且只生成 video-prompts/sd2-doubao.md；无 aicg-video-director 时使用基础适配器，有该技能时再增强资产锁定、动作时序和连续性检查。不生成 Google/Veo 文件，也不调用视频模型。",
+      "expectations": ["只创建选中目标", "SD2 与豆包共用一套低歧义提示词", "依赖缺失时仍可输出基础提示词", "不执行 provider"],
+      "must_do": ["render_selected_sd2_doubao_prompt", "render_sd2_doubao_baseline_when_dependency_missing", "enhance_sd2_doubao_when_available"],
       "must_not_do": ["render_unselected_adapter", "call_video_model", "create_doubao_only_adapter"]
     }
   ]

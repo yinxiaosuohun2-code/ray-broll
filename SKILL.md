@@ -42,7 +42,7 @@ description: Use when 用户需要设计纸拼贴科普静帧、VOX式视觉分�
 ## 条件产物
 
 - 简报提供 `配合口播文案：需要 / 跳过`；用户选择需要时创建 `narration-guide.md`，否则不主动编写口播。
-- 只生成用户选择的 `video-prompts/<target>.md`。Google/Veo 按 `references/video-prompt-adapters.md`；选择 SD2/豆包时才读取并使用 **REQUIRED SUB-SKILL:** `aicg-video-director`，二者共用一套低歧义提示词。
+- 只生成用户选择的 `video-prompts/<target>.md`。Google/Veo 按 `references/video-prompt-adapters.md`；SD2/豆包默认使用本技能内置的基础适配器。若本机可发现 `aicg-video-director`，才将其作为可选增强，用于资产锁定、动作时序与连续性检查。无论模式，都不得调用视频模型。
 - 完整模式才默认创建独立事实、视觉研究、风格圣经、叠字与 QA 文件。
 
 ## 内容与动作规则
