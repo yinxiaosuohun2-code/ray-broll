@@ -20,18 +20,18 @@ ALLOWED_FAMILIES = {
 
 MOTION_FIELD_TITLES = [
     "知识点 / 视觉论证目标",
-    "主视觉事件",
+    "核心变化 / 动效演员表",
     "前景 / 中景 / 背景职责",
     "相机路径 / 景别变化",
-    "起始状态 / 发展状态 / 稳定结尾",
-    "不可变身份 / 构图 / 材质 / 文字 / 品牌锁",
+    "首帧 / 过程 / 尾帧",
+    "连续性等级 / 不可变锚点",
     "family / intensity",
 ]
 
 
 def motion_family_rows(content):
     table = content.split("## Motion family library", 1)[1].split(
-        "## Hero event", 1
+        "## Motion intensity modes", 1
     )[0]
     rows = {}
     data_row_count = 0
@@ -98,37 +98,35 @@ def test_motion_plan_binds_key_semantics_to_the_correct_fields():
 
     expected_body_terms = {
         "知识点 / 视觉论证目标": ("知识点", "证明"),
-        "主视觉事件": ("hero event", "补强", "一个主要事件"),
+        "核心变化 / 动效演员表": ("一个知识事件", "核心变化", "证据元素", "3–5"),
         "前景 / 中景 / 背景职责": (
-            "遮挡",
-            "主要证据",
-            "环境语境",
-            "cut-outs",
-            "从属于主视觉事件",
+            "前景",
+            "中景",
+            "背景",
+            "资产状态表",
+            "证据职责",
         ),
         "相机路径 / 景别变化": (
-            "无相机运动",
-            "零幅度",
-            "景别不变",
-            "从属于主视觉事件",
-            "不得成为额外主事件",
+            "一个主相机运动",
+            "方向",
+            "幅度",
+            "景别",
         ),
-        "起始状态 / 发展状态 / 稳定结尾": ("运动前", "运动中", "落点", "稳定"),
-        "不可变身份 / 构图 / 材质 / 文字 / 品牌锁": (
-            "主体身份",
-            "版面层级",
-            "纸张材质",
-            "文字",
-            "品牌",
+        "首帧 / 过程 / 尾帧": ("首帧", "过程", "尾帧", "稳定"),
+        "连续性等级 / 不可变锚点": (
+            "expressive-bridge",
+            "anchor-lock",
+            "不要求像素级",
+            "主舞台",
         ),
-        "family / intensity": ("family", "low", "medium", "high", "次要环境动作"),
+        "family / intensity": ("strict-explainer", "expressive-collage", "pseudo-3d-impact", "默认"),
     }
     assert set(fields) == set(expected_body_terms)
     for title, terms in expected_body_terms.items():
         assert all(term in fields[title] for term in terms), title
 
     motion_plan = content.split("## Motion handoff", 1)[1]
-    assert "evidence-hold 稳定档" in motion_plan
+    assert "expressive-collage" in motion_plan
 
 
 def test_adjacent_shots_do_not_repeat_motion_family():
@@ -141,7 +139,7 @@ def test_adjacent_shots_do_not_repeat_motion_family():
         ("2–3", "最多", "1 个", "高冲击", "3D"),
         ("3D", "不是默认质量等级", "优先二维"),
         ("主持人", "钩子", "桥接", "收束", "不是每镜装饰"),
-        ("每镜", "1 个主要模式", "最多 1 个次要环境动作", "补强知识点"),
+        ("默认", "expressive-collage", "3–5 个证据元素"),
     )
     for terms in required_concepts:
         assert any(all(term in rule for term in terms) for rule in rules), terms
@@ -153,7 +151,30 @@ def test_fast_handoff_routes_model_independent_motion_fields():
 
     assert "模型无关动作母版" in content
     assert "motion-prompts.md" in content
-    for field in ("hero_event", "family", "intensity", "stable_end"):
+    for field in ("motion_cast", "asset_state", "continuity", "family", "intensity", "stable_end"):
         assert f"`{field}`" in manifest
     assert "相邻镜头不重复" in manifest
     assert "`references/motion-patterns.md`" in content
+
+
+def test_expressive_collage_is_the_default_rich_motion_contract():
+    content = PATTERNS.read_text(encoding="utf-8")
+    skill = SKILL.read_text(encoding="utf-8")
+
+    for term in (
+        "strict-explainer",
+        "expressive-collage",
+        "pseudo-3d-impact",
+        "3–5 个证据元素",
+        "前景 / 中景 / 背景",
+        "首帧",
+        "尾帧",
+        "资产状态表",
+    ):
+        assert term in content
+
+    assert "默认" in content
+    assert "一个知识事件" in content
+    assert "最多 1 个次要环境动作" not in content
+    assert "首帧 / 尾帧" in skill
+    assert "自动重画" in skill and "不得" in skill
