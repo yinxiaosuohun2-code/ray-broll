@@ -36,19 +36,19 @@ def test_evals_cover_fast_path_fact_ip_motion_adapter_and_video_boundary():
         "固定参考图",
         "未确认历史事实",
         "IP",
-        "hero_event",
-        "SD2/豆包",
+        "motion_cast",
+        "Google / Veo",
         "不调用视频模型",
         "不自动重画",
     ):
         assert term in text
 
 
-def test_eval_adapters_are_selected_not_unconditionally_doubled():
+def test_eval_adapter_is_google_only_and_never_calls_video_models():
     adapter = next(record for record in load_evals()["evals"] if record["id"] == 7)
     combined = json.dumps(adapter, ensure_ascii=False)
-    assert "只生成" in combined
-    assert "render_unselected_adapter" in adapter["must_not_do"]
+    assert "Google/Veo" in combined
+    assert "首帧" in combined and "尾帧" in combined
     assert "call_video_model" in adapter["must_not_do"]
 
 

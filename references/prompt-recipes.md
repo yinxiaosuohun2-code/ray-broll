@@ -9,53 +9,44 @@ Use the built-in `imagegen` tool by default. No API key or environment setup is 
 - Copy each selected final source to `frames/final/<id>-vNN.png`; retain the versioned source-to-project mapping in `qa-final.md`.
 - A style anchor guides material, palette, silhouette, cut-edge treatment, and composition language. It is a reference image, not an edit target.
 
-## Six-block image prompt
+## Motion-ready image prompt
 
-Write every still-image prompt in these six blocks, in this order:
+为需要动画的画面写成成对关键帧。首帧建立世界和可动资产；尾帧在同一世界内呈现完成状态。两张图保持画幅、主舞台、核心主体、主要材质与镜头坐标，只改变已经登记的资产状态。
 
-1. **Intent:** the frame's one claim and emotional read.
-2. **Hero and action:** the main object, figure, or visual metaphor and its static state.
-3. **Composition:** focal placement, hierarchy, negative space, and far/mid/foreground where needed.
-4. **Style and material:** selected template, palette, paper/ink/cut-edge qualities, and continuity anchor.
-5. **Constraints:** no readable generated text, no logos, no watermarks, no UI, and no glossy 3D drift.
-6. **Output:** canvas/aspect, clean cut-out separations, and room reserved for any deterministic overlay.
+每个首帧 / 尾帧图像提示按以下七块组织：
 
-For final frames add: `Input image role: approved style anchor; use as a style and continuity reference only, not as an edit target.`
+1. **Intent：** 本帧的知识主张、情绪读感和在状态转换中的职责。
+2. **Core assets：** 主舞台、核心主体和 3–5 个有清楚边缘的证据元素；严格档可缩为 1–2 个。
+3. **Composition：** 焦点、阅读路径、前景 / 中景 / 背景层级、遮挡、负空间与资产的进出方向。
+4. **State：** 明确这是首帧或尾帧；写出哪些资产待命、进入、聚集、展开、离场或稳定落位。
+5. **Style and material：** 选定模板、配色、纸张、油墨、切边、接触影与伪 3D 深度线索。
+6. **Constraints：** 不生成可读文字、标志、水印、真实 UI、光亮 3D 或未登记的新主体。
+7. **Output：** 画幅、清楚的 cut-out 分离、稳定标题留白，以及输入参考图的角色。
 
-Example skeleton:
+首帧示例附加：`State role: start frame; preserve open space for the listed asset entrances.`
 
-```text
-[Intent] ...
-[Hero and action] ...
-[Composition] ...
-[Style and material] ...
-[Constraints] ...
-[Output] ...
-[Input image role] approved style anchor; style and continuity reference only, not an edit target.
-```
+尾帧示例附加：`State role: end frame; preserve the same stage, anchors and camera coordinate; only complete the registered asset changes.`
 
 ## Image text policy
 
-The image prompt treats text as texture only; never request legible words, headlines, labels, dates, citations, or logos from the model. The **overlay default** is no overlay. When a required term cannot be communicated visually, add it later through `overlay-guide.md` as deterministic typography.
-
-An optional **deterministic short title** may be supplied for a hook or final payoff: 2–5 words, exact spelling, rendered outside the image model, and positioned in reserved negative space.
+图像提示把文字视为纹理；不要求模型生成可读词、标题、标签、日期、引文或标志。默认不叠字。确有必要时，之后在 `overlay-guide.md` 用确定性排版补充简短标题。
 
 ## Motion handoff
 
-Motion is downstream from an approved still and never changes the frame's identity. The **reference as the only base** is the approved final image; do not mix unrelated images, style references, or character sources.
+Motion is downstream from approved start/end frames and never changes the frame's identity. 首帧是主要构图与资产锚点；尾帧是过程目标和下一镜构图来源。不要混用无关的风格图、角色图或资产来源。
 
 为每个镜头写一份模型无关的 motion plan，固定使用以下 7 个字段：
 
 1. **知识点 / 视觉论证目标：** 写清本镜要解释的知识点，以及运动需要证明、澄清或强调什么。
-2. **主视觉事件：** 用一句话说明 hero event 如何补强知识点；每镜只设一个主要事件。
-3. **前景 / 中景 / 背景职责：** 分别说明哪些层承载遮挡、主要证据与环境语境，并点名可移动 cut-outs；所有层级动作必须从属于主视觉事件，不得另设主要事件。
-4. **相机路径 / 景别变化：** 允许无相机运动；此时明确写零幅度、景别不变。需要移动时说明方向、幅度、起止景别与阅读顺序；相机动作必须从属于主视觉事件，不得成为额外主事件。
-5. **起始状态 / 发展状态 / 稳定结尾：** 描述运动前、运动中与落点；结尾必须回到可读且稳定的构图。
-6. **不可变身份 / 构图 / 材质 / 文字 / 品牌锁：** 锁定主体身份与比例、版面层级、纸张材质、既有文字和品牌元素；禁止生成新文字或标志。
-7. **family / intensity：** 从 motion family library 选择一个主要 family，并标记 low、medium 或 high intensity；最多再指定一个次要环境动作。
+2. **核心变化 / 动效演员表：** 一个知识事件，列出核心变化及 3–5 个证据元素的对象、动作、方向和先后；`strict-explainer` 可缩为 1–2 个。
+3. **前景 / 中景 / 背景职责：** 写出前景遮挡、中景主要证据、背景空间语境，并引用资产状态表说明各层的证据职责。
+4. **相机路径 / 景别变化：** 只写一个主相机运动；说明方向、幅度、景别与阅读顺序。无相机运动时明确固定机位。
+5. **首帧 / 过程 / 尾帧：** 描述首帧的待命状态、过程中的变化顺序和尾帧的稳定构图；尾帧必须可承接下一镜。
+6. **连续性等级 / 不可变锚点：** 选择 `expressive-bridge` 或 `anchor-lock`；锁住主舞台、核心资产、主体身份、材质与关键版面，不要求像素级匹配。
+7. **family / intensity：** 选择 motion family 与 `strict-explainer`、`expressive-collage` 或 `pseudo-3d-impact`；默认 `expressive-collage`。
 
-旧的“一相机方向 + 一场景事件”上限不再是通用模板，只保留为 `evidence-hold 稳定档`：适合定义、证据和角色讲解等需要低风险稳定性的镜头。其他 family 仍须只有一个主视觉事件，但相机、分层与状态变化应按视觉论证目标完整描述。
+`expressive-collage` 允许一个知识事件由多个证据元素协同完成。不要把锅、路线、人群、卡片、节点或机制组件的各自动作误写成多个镜头事件；也不要让纸屑、光影或粒子代替视觉论证。
 
 Never invokes video. This is a frame-to-motion handoff note only, not a model request, route, duration, or assembly command.
 
-模型无关 motion plan 获批后，只按需读取 `video-prompt-adapters.md`：从同一份 motion intent 与 approved still 派生视觉动作输入，并从 Gate0/brief 读取 `duration`、`aspect`、`audio choice` 三项 creator choices，分别适配为 `video-prompts/google-veo.md` 与 `video-prompts/sd2-doubao.md`。此处不复制 provider 规范，也不把 adapter 字段写回 motion plan 或 `storyboard.json`。
+模型无关 motion plan 获批后，只按需读取 `video-prompt-adapters.md`：从同一份 motion intent、首帧、尾帧与资产状态表派生 Google 提示词，并从 Gate0/brief 读取 `duration`、`aspect`、`audio choice` 三项 creator choices。此处不复制 provider 规范，也不把 adapter 字段写回 motion plan 或 `storyboard.json`。

@@ -61,20 +61,20 @@
       "name": "长口播规划动作变化",
       "type": "motion-planning",
       "prompt": "/ray-broll 把两分钟技术科普规划成多镜静帧与动作提示，避免每段都只是平移。",
-      "expected_output": "每镜记录一个 hero_event、family、intensity 与 stable_end；相邻 family 不重复，重点镜头才使用高强度事件。",
-      "expectations": ["相邻动作族不同", "每镜一个主视觉事件", "有稳定终点", "强度有重点和回落"],
-      "must_do": ["vary_adjacent_motion_family", "record_one_hero_event_per_shot"],
+      "expected_output": "每镜记录一个知识事件、3–5 个有职责的动效元素、首帧、尾帧、family、intensity 与 stable_end；相邻 family 不重复，重点镜头才使用伪 3D 高强度事件。",
+      "expectations": ["相邻动作族不同", "默认镜头有多个证据元素", "有首帧尾帧与稳定终点", "强度有重点和回落"],
+      "must_do": ["vary_adjacent_motion_family", "record_motion_cast_and_frame_states"],
       "must_not_do": ["repeat_adjacent_motion_family", "use_high_impact_event_every_shot"]
     },
     {
       "id": 7,
-      "name": "只输出选中的视频提示词适配器",
+      "name": "只输出选中的 Google / Veo 视频提示词",
       "type": "adapter-handoff",
-      "prompt": "/ray-broll 图片已确认，只需要 SD2/豆包的视频提示词。",
-      "expected_output": "从模型无关 motion-prompts 生成且只生成 video-prompts/sd2-doubao.md；无 aicg-video-director 时使用基础适配器，有该技能时再增强资产锁定、动作时序和连续性检查。不生成 Google/Veo 文件，也不调用视频模型。",
-      "expectations": ["只创建选中目标", "SD2 与豆包共用一套低歧义提示词", "依赖缺失时仍可输出基础提示词", "不执行 provider"],
-      "must_do": ["render_selected_sd2_doubao_prompt", "render_sd2_doubao_baseline_when_dependency_missing", "enhance_sd2_doubao_when_available"],
-      "must_not_do": ["render_unselected_adapter", "call_video_model", "create_doubao_only_adapter"]
+      "prompt": "/ray-broll 图片已确认，首帧和尾帧已批准，只需要 Google/Veo 的视频提示词。",
+      "expected_output": "从模型无关 motion-prompts、首帧、尾帧和资产状态表生成且只生成 video-prompts/google-veo.md；说明实际入口是否支持尾帧，但不伪造参数，也不调用视频模型。",
+      "expectations": ["只创建 Google / Veo 目标", "明确首帧尾帧与动效演员表", "不执行 provider"],
+      "must_do": ["render_selected_google_veo_prompt", "record_start_end_frame_roles"],
+      "must_not_do": ["render_unselected_adapter", "call_video_model", "auto_retry_video"]
     }
   ]
 }
