@@ -29,7 +29,7 @@ Create this file only when the user selects `配合口播文案：需要` in the
 
 ## Overlay boundary
 
-`可选短叠字` is single-frame deterministic overlay copy（单帧确定性叠字文案）; it is not a verbatim transcript or timeline subtitle track（不是逐字稿，也不是时间轴字幕）。每镜只记录该静帧要放置的短 copy，可省略。
+`可选短叠字` is single-frame deterministic overlay copy（单帧确定性叠字文案）; it is not a verbatim transcript or timeline subtitle track（不是逐字稿，也不是时间轴字幕）。每镜只记录该静帧要放置的短 copy，可省略。若用户选择 `画面外叠字：需要`，以 `overlay-guide.md` 作为 copy、位置和出现意图的唯一交付源；不把文字写入图像提示词，也不要求模型生成文字。
 
 ## Production boundary
 

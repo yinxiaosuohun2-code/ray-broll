@@ -11,6 +11,8 @@ project/
 ├── motion-prompts.md             # 图片确认后创建
 ├── animation-asset-plan.md       # 需要动态镜头时创建
 ├── narration-guide.md            # 用户选择口播辅助时创建
+├── overlay-guide.md              # 用户选择画面外叠字时创建
+├── split-composite-guide.md      # 用户选择拆分合成时创建
 ├── video-prompts/<target>.md     # 只创建用户选择的 Google 目标
 └── frames/
     ├── style-tests/              # 仅新/混合/高连续性风格实际试验时创建
@@ -21,7 +23,7 @@ project/
 
 ## `storyboard.md` 必需内容
 
-开头记录主题、受众、画幅/时长、口播选择、事实边界、选定模板、固定参考图和本次图片授权上限。每镜使用这些字段：
+开头记录主题、受众、画幅/时长、口播选择、叠字选择、事实边界、选定模板、固定参考图和本次图片授权上限。每镜使用这些字段：
 
 | 字段 | 含义 |
 |---|---|
@@ -44,7 +46,7 @@ project/
 
 ## 完整模式扩展
 
-仅在实际风险需要时增加：来源与不确定性、`visual_question`、资产预算、图层职责、连续性锚点、相邻差异、叠字方案和逐项 QA 证据。可按需要创建 `facts.md`、`style-bible.md`、`visual-reference-notes.md`、`overlay-guide.md` 或 QA 文件；不要把它们变成快速模式必交项。
+仅在实际风险需要时增加：来源与不确定性、`visual_question`、资产预算、图层职责、连续性锚点、相邻差异和逐项 QA 证据。`overlay-guide.md` 已在用户选择画面外叠字时作为快速模式条件产物；完整模式可追加更细的叠字方案。`split-composite-guide.md` 只在批准关键帧存在独立运动区、且用户选择拆分合成时创建；不要把它们变成快速模式必交项。
 
 ## 资产与状态
 

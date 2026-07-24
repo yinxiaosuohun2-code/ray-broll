@@ -27,7 +27,7 @@ description: Use when 用户需要设计纸拼贴科普关键帧、VOX式视觉�
 
 ## 快速流程
 
-1. **快速简报：** 一条消息说明主题主张、推荐镜头数量、画幅/时长、Google 模型配置、是否需要口播、推荐模板和最大图片生成数量。已有项目值可直接沿用并标为假设；未指定模型时不得混用模型时长规则：需要单条 10 秒连续图生视频时推荐 `Gemini Omni Flash`，用户选 `Veo` 时按其 8 秒图生规格规划。只有事实、安全、版权、缺失必需参考图和授权问题可以阻塞。
+1. **快速简报：** 一条消息说明主题主张、推荐镜头数量、画幅/时长、Google 模型配置、是否需要口播（`配合口播文案：需要 / 跳过`）、`画面外叠字：需要 / 跳过`、推荐模板和最大图片生成数量。已有项目值可直接沿用并标为假设；未指定模型时不得混用模型时长规则：需要单条 10 秒连续图生视频时推荐 `Gemini Omni Flash`，用户选 `Veo` 时按其 8 秒图生规格规划。只有事实、安全、版权、缺失必需参考图和授权问题可以阻塞。
 2. **参考图选风格：** 读取 `assets/style-gallery/index.json`，从启用项中推荐并展示 2–3 张参考图。模板数量不设上限。已有模板使用其默认参考图并跳过试验图；新模板、混合风格或高身份连续性风险默认只生成 1 张试验图。
 3. **一次图片授权：** 生成前披露 built-in `imagegen`、当前模型、用途和最大生成数量。内置工具不需要 API key 或额外环境配置。授权覆盖本次声明范围；超过数量或改变用途必须重新询问。不再分别设置试验授权和最终授权。
 4. **生成并立即展示：** 默认使用 built-in `imagegen`；参考图必须说明是风格/身份锚点还是编辑目标。将结果复制到项目并立即展示，只附不超过 3 条观察。可见结果即使不理想也不得自动重画、扩写规格或开启内部复核循环。
@@ -43,6 +43,7 @@ description: Use when 用户需要设计纸拼贴科普关键帧、VOX式视觉�
 ## 条件产物
 
 - 简报提供 `配合口播文案：需要 / 跳过`；用户选择需要时创建 `narration-guide.md`，否则不主动编写口播。
+- 简报提供 `画面外叠字：需要 / 跳过`；用户选择需要时创建 `overlay-guide.md`，协调口播、短叠字和可见关系。叠字不写入图像提示词，不要求模型生成文字；它是由创作者在后续工具中叠加的可编辑说明。
 - 在 Google 入口范围内，只生成用户选择的 `video-prompts/<target>.md`，并按 `references/video-prompt-adapters.md` 输出。若入口不支持尾帧，仍交付尾帧作为视觉目标与下一镜构图锚点；不得伪造参数。
 - 需要动态镜头时创建 `frames/start/`、`frames/end/` 与 `animation-asset-plan.md`；它们是交接素材，不代表技能执行视频。
 - 完整模式才默认创建独立事实、视觉研究、风格圣经、叠字与 QA 文件。
@@ -50,6 +51,7 @@ description: Use when 用户需要设计纸拼贴科普关键帧、VOX式视觉�
 ## 内容与动作规则
 
 - 每镜只证明一个紧密主张；画面关系必须补强口播，而不是堆砌相关素材。快速字段见 `references/storyboard-manifest.md`。
+- 若批准关键帧显示两个或更多**独立运动区**，先报告 `motion-risk`：不同区域是否需要各自稳定的资产、首尾状态或运动节奏。只在关键帧确认后由用户选择保持单条完整画面、交付拆分合成指南，或仅交付静帧说明；不得自动拆分，不得自动生成额外视频。
 - 历史、技术或数据内容只有在画面主张依赖未确认外部事实时才研究；用户自有流程和宣传创意直接标记为用户提供。
 - 图像提示按 `references/prompt-recipes.md`；不要求模型生成可读文字、品牌、真实软件 UI 或水印。
 - 动作按 `references/motion-patterns.md`：默认 `expressive-collage`，一个知识事件可由 3–5 个证据元素协同完成；每镜仍只保留一个主相机运动，相邻镜头不重复 motion family。
@@ -70,6 +72,8 @@ description: Use when 用户需要设计纸拼贴科普关键帧、VOX式视觉�
 - 图像与动作提示：`references/prompt-recipes.md`、`references/motion-patterns.md`
 - 知识关系与按需视觉研究：`references/knowledge-visual-grammar.md`
 - 口播辅助：`references/narration-guide.md`
+- 口播—叠字—画面协同：`references/overlay-guide.md`
+- 可选拆分合成：`references/split-composite-guide.md`
 - Google 视频提示词适配：`references/video-prompt-adapters.md`
 - 快速检查或完整审计：`references/qa-rubric.md`
 - 历史事实优先使用用户确认来源；没有可信来源时停止事实性画面扩展。
